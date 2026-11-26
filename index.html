@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>Tacho-Vergleich · PaceoMeter</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./cockpit.js"></script>
+</head>
+<body>
+  <header><div class="topbar">
+    <span class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>PaceoMeter</span>
+    <button id="help" class="help" type="button"><span aria-hidden="true">i</span> Funktionsweise</button>
+  </div></header>
+  <main>
+    <h1>Tacho-Vergleich</h1>
+    <p class="intro">Eine Geschwindigkeit, zwei Skalen. Vergleiche, wie sich das Tempo auf die Fahrzeit auswirkt.</p>
+    <div class="gauges">
+      <section class="instrument speed">
+        <div class="card-head"><h2>Speedometer</h2><span class="badge">Linear</span></div>
+        <canvas id="speed-dial" width="380" height="380" aria-hidden="true"></canvas>
+        <div class="reading"><span>Geschwindigkeit</span><strong><span id="speed-value">130</span> km/h</strong></div>
+      </section>
+      <section class="instrument pace">
+        <div class="card-head"><h2>PaceoMeter</h2><span class="badge">Zeitbezogen</span></div>
+        <canvas id="pace-dial" width="380" height="380" aria-hidden="true"></canvas>
+        <div class="reading"><span>Fahrzeit für 10 km</span><strong id="ten-km-time">4 min 37 s</strong></div>
+      </section>
+    </div>
+    <section class="controls" aria-labelledby="control-title">
+      <div class="settings">
+        <div class="control-head"><h2 id="control-title"><label for="speed-input">Geschwindigkeit</label></h2>
+          <div class="set-value"><input id="speed-input" type="number" inputmode="numeric" min="0" max="250" step="1" value="130" required aria-labelledby="control-title speed-unit"> <span id="speed-unit">km/h</span></div>
+        </div>
+        <span id="speed-input-error" class="field-error" hidden>Gib eine ganze Zahl von 0 bis 250 ein.</span>
+        <input type="range" id="velocity" aria-label="Geschwindigkeit einstellen" min="0" max="250" step="1" value="130" aria-valuetext="130 Kilometer pro Stunde">
+        <div class="limits" aria-hidden="true"><span>0 km/h</span><span>250 km/h</span></div>
+      </div>
+      <div class="pedals"><div class="pedal-row">
+        <button type="button" id="brake"><i aria-hidden="true">−</i>Bremse</button>
+        <button type="button" id="gas"><i aria-hidden="true">+</i>Gas</button>
+      </div><p>1 km/h pro Klick</p></div>
+    </section>
+    <section class="comparison" aria-labelledby="compare-title">
+      <h2 id="compare-title">Fahrt vergleichen</h2>
+      <p>Vergleiche Fahrzeit, Anhalteweg und Benzinbedarf bei zwei Geschwindigkeiten.</p>
+      <div class="trip-fields">
+        <div><label for="distance">Strecke (km)</label>
+          <input id="distance" type="number" min="0" step="any" value="100" required>
+          <span id="distance-error" class="field-error" hidden>Gib eine Strecke größer als 0 km ein.</span>
+        </div>
+        <div><label for="compare-speed">Vergleichstempo (km/h)</label>
+          <input id="compare-speed" type="number" min="1" max="250" step="1" value="130" required>
+          <span id="compare-speed-error" class="field-error" hidden>Gib eine ganze Zahl von 1 bis 250 ein.</span>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Vergleich beider Geschwindigkeiten">
+        <table class="trip-table" aria-labelledby="compare-title">
+          <thead><tr><th scope="col">Messgröße</th><th scope="col">Tacho<br><span id="trip-current-speed">130</span> km/h</th><th scope="col">Vergleich<br><span id="trip-compare-speed">130</span> km/h</th><th scope="col">Differenz<br>zum Tacho</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fahrzeit <button type="button" id="time-info" aria-label="Hinweis zur Fahrzeit" aria-controls="travel-time-note-row" aria-expanded="false"><span aria-hidden="true">i</span></button></th><td id="current-time">46 min 9 s</td><td id="compare-time">46 min 9 s</td><td id="trip-difference">0 s</td></tr>
+            <tr id="travel-time-note-row" hidden><td colspan="4" id="travel-time-note">Die Fahrzeit setzt voraus, dass du das jeweilige Tempo auf der gesamten Strecke hältst. Tempolimits, Baustellen und Pausen zum Tanken, Essen oder für den Toilettengang können die Reisezeit verlängern.</td></tr>
+            <tr><th scope="row">Reaktionsweg</th><td id="current-reaction">–</td><td id="compare-reaction">–</td><td id="diff-reaction">–</td></tr>
+            <tr><th scope="row">Bremsweg</th><td id="current-braking">–</td><td id="compare-braking">–</td><td id="diff-braking">–</td></tr>
+            <tr><th scope="row">Anhalteweg gesamt</th><td id="current-stopping">–</td><td id="compare-stopping">–</td><td id="diff-stopping">–</td></tr>
+            <tr><th scope="row">Benzin für die Strecke (ca.)</th><td id="current-fuel">–</td><td id="compare-fuel">–</td><td id="diff-fuel">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="assumptions">
+        <summary>Annahmen für Bremsweg und Verbrauch</summary>
+        <p>Für eine normale Bremsung gelten hier die Fahrschul-Faustformeln. Bei Tempo <i>v</i> in km/h beträgt der Reaktionsweg 3 × (v / 10) Meter und der Bremsweg (v / 10)² Meter. Zusammen ergeben sie den Anhalteweg. Reifen, Fahrbahn und Reaktionszeit beeinflussen die tatsächlichen Wege. <a href="https://www.adac.de/verkehr/rund-um-den-fuehrerschein/erwerb/anhalteweg-berechnen/">Faustformeln beim ADAC</a></p>
+        <p>Der Verbrauch ist eine Modellschätzung für einen 1.500 kg schweren Benziner bei konstantem Tempo auf ebener Strecke und ohne Wind. Das Modell rechnet mit Rollwiderstand (Beiwert 0,012), Luftwiderstand (c<sub>w</sub> × A = 0,65 m², Luftdichte 1,225 kg/m³), 26 % Antriebswirkungsgrad, 8,7 kWh je Liter Benzin und 0,7 Litern Grundverbrauch pro Fahrstunde.</p>
+      </details>
+    </section>
+    <noscript>Aktiviere JavaScript, um die Instrumente zu bedienen.</noscript>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Rechtliche Informationen">
+      <a href="./impressum.html">Impressum</a>
+      <a href="./datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+  <dialog id="info" aria-labelledby="info-title">
+    <h2 id="info-title">Wie funktionieren die Skalen?</h2>
+    <p>Beim Speedometer nehmen gleiche Schritte in km/h gleich viel Platz auf dem Zifferblatt ein.</p>
+    <p>Das PaceoMeter zeigt Minuten pro 10 km. Bei 50 km/h brauchst du 12 Minuten, bei 100 km/h nur 6. Mit steigendem Tempo wandert der Zeiger im Uhrzeigersinn zu kleineren Zeiten.</p>
+    <p>Die Skala reicht von 60 Minuten bei 10 km/h bis 2,4 Minuten bei 250 km/h. Unter 10 km/h ruht der Zeiger vor der ersten Marke. Unter dem Zifferblatt kannst du die Fahrzeit auch bei niedrigerem Tempo ablesen.</p>
+    <p>Fahrzeit pro Kilometer beim eingestellten Tempo: <strong id="pace-value">0 min 28 s</strong>.</p>
+    <p>Gib das Tempo direkt ein oder nutze den Regler. Ein Klick auf Gas erhöht das Tempo um 1 km/h, ein Klick auf Bremse senkt es um 1 km/h.</p>
+    <form method="dialog"><button>Schließen</button></form>
+  </dialog>
+</body>
+</html>
