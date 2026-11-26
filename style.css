@@ -4,15 +4,20 @@ body{margin:0}
 header{border-bottom:1px solid var(--line);background:#15191d}
 .topbar,main{max-width:1140px;margin:auto;padding-inline:clamp(16px,4vw,52px)}
 .topbar,.card-head,.reading,.control-head,.pedal-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.topbar{height:64px}
+.topbar{min-height:64px}
+.topbar .brand{margin-inline-end:auto}
+#language-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 7px;border:0;border-radius:5px;background:transparent;color:var(--text);font-size:.88rem;font-weight:650}
+#language-switch[hidden]{display:none}
+.flag{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px #ffffff40;background:center/cover url("./docs/images/flag-uk.svg")}
+:lang(de) > .flag{background:linear-gradient(to bottom,#161616 0 33.33%,#d00 33.33% 66.67%,#ffce00 66.67%)}
 .brand{display:flex;align-items:center;gap:12px;font-size:1.24rem;font-weight:750;letter-spacing:-.045em}
 .mark{display:flex;align-items:flex-end;gap:3px;transform:skewX(-19deg);height:21px}
 .mark b{background:var(--accent);width:6px;height:12px}.mark b:nth-child(2){height:17px}.mark b:last-child{height:21px}
 button,input{font:inherit}
 button{cursor:pointer;color:inherit}
 .help{background:none;border:0;color:#c7cbd0;font-size:.9rem;min-height:48px}
-.help span,#time-info span{display:inline-grid;place-content:center;border:1.5px solid currentColor;border-radius:50%;width:17px;height:17px;font:bold .75rem Georgia}
-.help span{margin-right:4px}
+.help [aria-hidden],#time-info span{display:inline-grid;place-content:center;border:1.5px solid currentColor;border-radius:50%;width:17px;height:17px;font:bold .75rem Georgia}
+.help [aria-hidden]{margin-right:4px}
 #time-info{padding:0;width:26px;height:26px;vertical-align:middle;border:0;background:transparent;color:var(--muted)}
 #time-info[aria-expanded="true"]{color:var(--accent)}
 main{padding-top:clamp(24px,4vw,46px);padding-bottom:40px}
@@ -92,6 +97,7 @@ input[aria-invalid="true"]{border-color:var(--accent)}
  .pedal-row button{flex:1}canvas{width:96%}
 }
 @media(max-width:540px){
+ .topbar{gap:6px}.brand{gap:7px}.topbar .help{padding-inline:2px}
  .gauges{gap:10px}.card-head{align-items:flex-start;flex-direction:column;padding:12px 10px 0}
  .card-head h2{font-size:1rem;gap:5px}.badge{font-size:.74rem;padding:2px 5px}
  .reading{align-items:flex-start;flex-direction:column;font-size:.8rem;margin:0 10px;min-height:66px}

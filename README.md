@@ -1,67 +1,69 @@
 # PaceoMeter
 
-**[PaceoMeter im Browser öffnen](https://thelubu.github.io/PaceOMeter/)**
+**[Open PaceoMeter in your browser](https://thelubu.github.io/PaceOMeter/)**
 
-![Speedometer und PaceoMeter bei 130 km/h. Das PaceoMeter zeigt eine Fahrzeit von 4 Minuten und 37 Sekunden für 10 km.](./docs/images/instrumente.jpg)
+![Both gauges at 130 km/h. The PaceoMeter shows that 10 km takes 4 minutes and 37 seconds.](./docs/images/instrumente.jpg)
 
 <details>
-<summary>Inhaltsverzeichnis</summary>
+<summary>Table of contents</summary>
 
-- [Über das Projekt](#über-das-projekt)
-- [Lokal starten](#lokal-starten)
-- [Zwei Geschwindigkeiten vergleichen](#zwei-geschwindigkeiten-vergleichen)
-- [Was die Werte bedeuten](#was-die-werte-bedeuten)
-- [Mitwirken und Kontakt](#mitwirken-und-kontakt)
-- [Lizenz](#lizenz)
+- [About the project](#about-the-project)
+- [Run locally](#run-locally)
+- [Compare two speeds](#compare-two-speeds)
+- [How to read the estimates](#how-to-read-the-estimates)
+- [Contributing and contact](#contributing-and-contact)
+- [License](#license)
 
 </details>
 
-## Über das Projekt
+## About the project
 
-Wie viel Zeit sparst du, wenn du 20 km/h schneller fährst? Von 60 auf 80 km/h sparst du auf 10 km **2 Minuten 30 Sekunden**. Von 120 auf 140 km/h sind es für dieselbe Strecke nur **rund 43 Sekunden**.
+How much time does an extra 20 km/h save? Over 10 km, increasing your speed from 60 to 80 km/h saves **2 minutes 30 seconds**. Going from 120 to 140 km/h over the same distance saves **about 43 seconds**.
 
-PaceoMeter macht diesen Unterschied mit zwei Rundinstrumenten sichtbar. Der Tacho zeigt die Geschwindigkeit in **km/h**. Das PaceoMeter zeigt, wie viele **Minuten du für 10 km** bei diesem Tempo brauchst. Seine Digitalanzeige zeigt weiterhin km/h.
+PaceoMeter shows the difference on two dials. The speedometer measures speed in **km/h**. The PaceoMeter measures **minutes per 10 km**, with a digital readout in km/h so you can compare the two at a glance.
 
-### Technik
+The app uses the first German or English language preference in your browser. If your browser lists only other languages, the app opens in English. With no language preference, it opens in German. Use the flag in the upper-right corner to switch languages at any time.
 
-Die App besteht aus HTML, CSS und JavaScript. Die Zifferblätter werden mit der Canvas-API gezeichnet. Alle Berechnungen laufen im Browser.
+### Technology
 
-## Lokal starten
+The app uses HTML, CSS and JavaScript. The Canvas API draws the dials, and all calculations run in your browser.
 
-1. Lade das Repository auf GitHub über **Code → Download ZIP** herunter und entpacke es. Alternativ kannst du das Repository mit Git klonen.
+## Run locally
+
+1. Download and extract the repository using **Code → Download ZIP** on GitHub, or clone it with Git.
 
    ```sh
    git clone https://github.com/TheLuBu/PaceOMeter.git
    ```
 
-2. Öffne `index.html` aus dem Projektordner in einem aktuellen Browser mit aktiviertem JavaScript. Weitere Installationsschritte entfallen.
+2. Open `index.html` in a modern browser with JavaScript enabled. No build or installation is required.
 
-## Zwei Geschwindigkeiten vergleichen
+## Compare two speeds
 
-1. Stelle das Tachotempo zwischen 0 und 250 km/h ein. Nutze das Zahlenfeld, den Regler oder die Tasten **Gas** und **Bremse** für Schritte von je 1 km/h.
-2. Wähle unter **Fahrt vergleichen** eine Strecke und ein Vergleichstempo. Beim Start stehen beide Geschwindigkeiten auf **130 km/h** und die Strecke auf **100 km**.
-3. Lies in der Spalte **Differenz zum Tacho** ab, wie viel Fahrzeit du gewinnst oder verlierst, wie sich der Anhalteweg ändert und wie viele Liter Benzin du auf der gewählten Strecke mehr oder weniger verbrauchst.
+1. Set the speedometer between 0 and 250 km/h. Enter a number, move the slider, or use **Accelerate** and **Brake** to change the speed by 1 km/h per click.
+2. Under **Compare speeds**, enter a distance and a comparison speed. Both speeds start at **130 km/h** and the distance starts at **100 km**.
+3. Read the **Difference from speedometer** column to see how much time the comparison speed saves or adds, how the stopping distance changes and how much more or less fuel the trip takes.
 
-Stelle zum Beispiel **140 km/h** am Tacho und **180 km/h** als Vergleichstempo ein. Auf den voreingestellten **100 km** sparst du damit gut neun Minuten.
+For example, set the speedometer to **140 km/h** and the comparison speed to **180 km/h**. Over the default **100 km**, the higher speed saves just over nine minutes.
 
-| Messgröße | 140 km/h | 180 km/h | Differenz zum Tacho |
+| Measure | 140 km/h | 180 km/h | Difference from speedometer |
 | --- | ---: | ---: | ---: |
-| Fahrzeit | 42 min 51 s | 33 min 20 s | 9 min 31 s gespart |
-| Anhalteweg gesamt | 238 m | 378 m | 140 m mehr |
-| Benzin für die Strecke (ca.) | 10,1 l | 14,8 l | 4,7 l mehr |
+| Travel time | 42 min 51 s | 33 min 20 s | 9 min 31 s saved |
+| Total stopping distance | 238 m | 378 m | 140 m more |
+| Fuel for the trip (est.) | 10.1 L | 14.8 L | 4.7 L more |
 
-## Was die Werte bedeuten
+## How to read the estimates
 
-- **Fahrzeit** setzt konstantes Tempo auf der gesamten Strecke voraus. Tempolimits, Baustellen und Pausen können die tatsächliche Reisezeit verlängern. Das Info-Symbol neben der Fahrzeit erklärt diese Annahme auch in der Tabelle.
-- **Anhalteweg** ist die Summe aus Reaktionsweg und Bremsweg. Die App verwendet die Fahrschul-Faustformeln für eine normale Bremsung. Bei 50 km/h ergeben sich beispielsweise 15 m Reaktionsweg und 25 m Bremsweg, zusammen also 40 m. [Faustformeln beim ADAC](https://www.adac.de/verkehr/rund-um-den-fuehrerschein/erwerb/anhalteweg-berechnen/)
-- **Benzinverbrauch** ist eine Modellschätzung für einen 1.500 kg schweren Benziner bei gleichmäßiger Fahrt auf ebener Strecke und ohne Wind. Die Tabelle zeigt Liter für die gewählte Strecke. Die Modellparameter stehen unter **Annahmen für Bremsweg und Verbrauch**.
+- **Travel time** assumes you maintain the selected speed for the entire trip. Speed limits, roadworks and stops can make the trip longer. The info button beside **Travel time** explains this assumption in the table.
+- **Stopping distance** combines reaction distance and braking distance. The app uses rules of thumb taught in German driving schools for normal braking. At 50 km/h, for example, 15 m of reaction distance plus 25 m of braking distance gives a total of 40 m. [ADAC guide to stopping distances (in German)](https://www.adac.de/verkehr/rund-um-den-fuehrerschein/erwerb/anhalteweg-berechnen/)
+- **Fuel use** is an estimate for a 1,500 kg petrol car travelling at a constant speed on level ground with no wind. The table shows litres for the selected trip. Open **Braking and fuel assumptions** to see the model parameters.
 
-## Mitwirken und Kontakt
+## Contributing and contact
 
-Bei einem Rechenfehler helfen die eingestellte Strecke, beide Geschwindigkeiten sowie der erwartete und der angezeigte Wert. Fehler und Vorschläge kannst du als [GitHub-Issue](https://github.com/TheLuBu/PaceOMeter/issues) melden. Für Codeänderungen kannst du einen Fork erstellen und einen Pull Request öffnen.
+For calculation errors, include the distance, both speeds and the expected and displayed results. To propose a code change, fork the repository and open a pull request. Submit bug reports and suggestions through [GitHub Issues](https://github.com/TheLuBu/PaceOMeter/issues).
 
-Kontakt zum Betreiber findest du im [Impressum](https://thelubu.github.io/PaceOMeter/impressum.html).
+You can contact the operator through the [legal notice](https://thelubu.github.io/PaceOMeter/impressum.html#lang=en).
 
-## Lizenz
+## License
 
-PaceoMeter steht unter der [MIT-Lizenz](./LICENSE).
+PaceoMeter is available under the [MIT License](./LICENSE).

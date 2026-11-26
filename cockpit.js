@@ -83,7 +83,7 @@ function drawDial(canvas, pace, color) {
       tick(angle, 140, 155, 3.3, "#f4f3ee");
       base.font = '600 19px "Segoe UI", sans-serif';
       base.fillStyle = "#f4f3ee";
-      base.fillText(value.toLocaleString("de-DE"), center + 121 * Math.cos(angle), center + 121 * Math.sin(angle));
+      base.fillText(value.toLocaleString(document.documentElement.lang), center + 121 * Math.cos(angle), center + 121 * Math.sin(angle));
       if (i === labels.length - 1) continue;
       const next = labels[i + 1];
       const step = pace ? -1 : 5;
@@ -165,10 +165,18 @@ function tripFuelLitres(kmh, km) {
   return propulsionLitres + 0.7 * (km / kmh);
 }
 
-const decimal = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
+const decimals = Object.fromEntries(["de", "en"].map(lang =>
+  [lang, new Intl.NumberFormat(lang, { maximumFractionDigits: 1 })]
+));
+
+function localized(de, en) {
+  return document.documentElement.lang === "en" ? en : de;
+}
+
 function quantity(value, unit) {
   if (!Number.isFinite(value)) return "–";
-  if (value > 0 && value < 0.1) return "< 0,1 " + unit;
+  const decimal = decimals[document.documentElement.lang];
+  if (value > 0 && value < 0.1) return "< " + decimal.format(0.1) + " " + unit;
   return decimal.format(value) + " " + unit;
 }
 
@@ -194,17 +202,17 @@ function updateComparison() {
   const timeChange = otherSeconds - currentSeconds;
   tripCurrentSpeed.textContent = kmh;
   tripCompareSpeed.textContent = Number.isFinite(other) ? other : "–";
-  currentTime.textContent = kmh === 0 ? "Stillstand" : durationText(currentSeconds);
+  currentTime.textContent = kmh === 0 ? localized("Stillstand", "Stationary") : durationText(currentSeconds);
   compareTime.textContent = durationText(otherSeconds);
-  tripDifference.textContent = differenceText(timeChange, durationText(Math.abs(timeChange)), "länger", "gespart");
+  tripDifference.textContent = differenceText(timeChange, durationText(Math.abs(timeChange)), localized("länger", "longer"), localized("gespart", "saved"));
   const current = drivingEstimates(kmh, km);
   const comparison = drivingEstimates(other, km);
   for (const key of Object.keys(current)) {
-    const unit = key === "fuel" ? "l" : "m";
+    const unit = key === "fuel" ? localized("l", "L") : "m";
     const delta = comparison[key] - current[key];
     document.getElementById("current-" + key).textContent = quantity(current[key], unit);
     document.getElementById("compare-" + key).textContent = quantity(comparison[key], unit);
-    document.getElementById("diff-" + key).textContent = differenceText(delta, quantity(Math.abs(delta), unit), "mehr", "weniger");
+    document.getElementById("diff-" + key).textContent = differenceText(delta, quantity(Math.abs(delta), unit), localized("mehr", "more"), localized("weniger", "less"));
   }
 }
 
@@ -237,11 +245,15 @@ function setSpeed(kmh) {
   speedInput.removeAttribute("aria-invalid");
   speedInput.removeAttribute("aria-describedby");
   document.querySelector("#speed-input-error").hidden = true;
-  slider.setAttribute("aria-valuetext", kmh + " Kilometer pro Stunde");
+  renderSpeed(kmh);
+}
+
+function renderSpeed(kmh) {
+  slider.setAttribute("aria-valuetext", kmh + localized(" Kilometer pro Stunde", " kilometres per hour"));
   speedValue.textContent = kmh;
   const seconds = Math.round(3600 / kmh);
-  paceValue.textContent = kmh === 0 ? "Stillstand" : Math.floor(seconds / 60) + " min " + (seconds % 60) + " s";
-  tenKmTime.textContent = kmh === 0 ? "Stillstand" : durationText(minutesPerTenKm(kmh) * 60);
+  paceValue.textContent = kmh === 0 ? localized("Stillstand", "Stationary") : Math.floor(seconds / 60) + " min " + (seconds % 60) + " s";
+  tenKmTime.textContent = kmh === 0 ? localized("Stillstand", "Stationary") : durationText(minutesPerTenKm(kmh) * 60);
   brake.disabled = kmh === 0;
   gas.disabled = kmh === maxSpeed;
   for (const dial of dials) dial.paint(kmh);
@@ -266,6 +278,13 @@ function resizeDials() {
     dial.paint(slider.valueAsNumber);
   }
 }
+document.addEventListener("languagechange", () => {
+  if (distance.validity.customError) {
+    distance.setCustomValidity(document.querySelector("#distance-error").textContent);
+  }
+  for (const dial of dials) dial.prepare();
+  renderSpeed(slider.valueAsNumber);
+});
 window.addEventListener("resize", resizeDials);
 resizeDials();
 setSpeed(slider.valueAsNumber);
