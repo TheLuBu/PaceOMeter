@@ -1,5 +1,7 @@
 # PaceoMeter
 
+[PaceoMeter im Browser öffnen](https://thelubu.github.io/PaceOMeter/)
+
 Wie viel Zeit sparst du, wenn du 20 km/h schneller fährst? Von 60 auf 80 km/h sparst du auf 10 km **2 Minuten 30 Sekunden**. Von 120 auf 140 km/h sind es für dieselbe Strecke nur **rund 43 Sekunden**.
 
 PaceoMeter macht diesen Unterschied mit zwei Rundinstrumenten sichtbar. Der Tacho zeigt die Geschwindigkeit in **km/h**. Das PaceoMeter zeigt, wie viele **Minuten du für 10 km** bei diesem Tempo brauchst. Seine Digitalanzeige zeigt weiterhin km/h.
