@@ -2,6 +2,8 @@
 
 **[PaceoMeter im Browser öffnen](https://thelubu.github.io/PaceOMeter/)**
 
+![Speedometer und PaceoMeter bei 130 km/h. Das PaceoMeter zeigt eine Fahrzeit von 4 Minuten und 37 Sekunden für 10 km.](./docs/images/instrumente.jpg)
+
 <details>
 <summary>Inhaltsverzeichnis</summary>
 
